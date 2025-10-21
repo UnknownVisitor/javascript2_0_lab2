@@ -49,8 +49,34 @@
       });
   })
 
+  // === Com2_1.3 (Przycisk cw2) ===
   cw2.addEventListener("click", function() {
-    //TODO
+    const postId = 1; // Post o ID = 1 zgodnie z linkiem w instrukcji
+    answer.innerHTML = `<h3>Pobieranie pojedynczego postu ID: ${postId}...</h3>`;
+
+    fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Post nie znaleziony lub błąd sieci');
+        }
+        return response.json();
+      })
+      .then(post => {
+        // Wyświetlanie pojedynczego postu
+        const htmlContent = `
+          <div style="border: 1px solid #ccc; padding: 15px; margin-top: 10px;">
+            <h2>Pojedynczy post (ID: ${post.id})</h2>
+            <p><strong>ID Użytkownika:</strong> ${post.userId}</p>
+            <p><strong>Tytuł (Title):</strong> ${post.title}</p>
+            <p><strong>Treść (Body):</strong> ${post.body}</p>
+          </div>
+        `;
+        answer.innerHTML = htmlContent;
+      })
+      .catch(error => {
+        console.error('Błąd podczas pobierania pojedynczego postu:', error);
+        answer.innerHTML = `<p style="color: red;">Nie udało się pobrać postu: ${error.message}</p>`;
+      });
   })
 
   cw3.addEventListener("click", function() {
