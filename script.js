@@ -49,7 +49,7 @@
       });
   })
 
-  // === Com2_1.3 (Przycisk cw2) ===
+  // === Com2_1.3 ===
   cw2.addEventListener("click", function() {
     const postId = 1; // Post o ID = 1 zgodnie z linkiem w instrukcji
     answer.innerHTML = `<h3>Pobieranie pojedynczego postu ID: ${postId}...</h3>`;
@@ -79,8 +79,46 @@
       });
   })
 
+  // === Com2_1.4 ===
   cw3.addEventListener("click", function() {
-    //TODO
+    // Do wysłania
+    const newPostData = {
+      title: 'Nowy post od Użytkownika',
+      body: 'To jest treść nowo utworzonego posta metodą POST.',
+      userId: 1,
+    };
+
+    answer.innerHTML = '<h1>Processing...</h1>';
+
+    const delay = new Promise(resolve => setTimeout(resolve, 1500));
+
+    // Wysyłanie żądania POST
+    const postPromise = fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newPostData),
+    }).then(response => response.json());
+
+    Promise.all([postPromise, delay])
+      .then(([post]) => {
+        // 2. Wyświetlenie komunikatu z ID nowego postu po otrzymaniu odpowiedzi
+        answer.innerHTML = `
+          <h2>Sukces!</h2>
+          <p>Dodano nowy post o <strong>ID = ${post.id}</strong></p>
+          <div style="border: 1px dashed green; padding: 10px; margin-top: 15px;">
+            <p><strong>Zwrócone dane:</strong></p>
+            <p><strong>Tytuł:</strong> ${post.title}</p>
+            <p><strong>Body:</strong> ${post.body}</p>
+          </div>
+        `;
+        console.log('Nowy post utworzony:', post);
+      })
+      .catch(error => {
+        console.error('Błąd podczas wysyłania postu:', error);
+        answer.innerHTML = `<p style="color: red;">Błąd podczas wysyłania postu. Spróbuj ponownie.</p>`;
+      });
   })
 
 })();
