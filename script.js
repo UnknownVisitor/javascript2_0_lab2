@@ -14,16 +14,18 @@
       })
   })
 
-  // Com2_1.1
+  // === Com2_1.1 & Com2_1.2 ===
   cw1.addEventListener("click", function() {
-    // 1. Pobieranie wszystkich postów metodą GET.
-    fetch('https://jsonplaceholder.typicode.com/posts')
-      .then(response => response.json()) // Konwersja na Java Script
-      .then(posts => {
-        // 2. Wyświetlanie postów w elemencie "answer" za pomocą znaczników HTML (wypunktowanie).
-        let htmlContent = '<ul>';
+    answer.innerHTML = '<h1>Loading...</h1>';
 
-        // Iteracja przez każdy post i tworzenie elementu listy (li)
+    const fetchPromise = fetch('https://jsonplaceholder.typicode.com/posts').then(res => res.json());
+    const delayPromise = new Promise(resolve => setTimeout(resolve, 1500));
+
+    Promise.all([fetchPromise, delayPromise])
+      .then(([posts]) => {
+        // Generowanie treści HTML (Com2_1.1)
+        let htmlContent = '<h2>Wszystkie posty (z Loading)</h2><ul>';
+
         posts.forEach(post => {
           htmlContent += `
             <li>
@@ -37,12 +39,13 @@
 
         htmlContent += '</ul>';
 
-        // Wstawienie HTML do elementu answer
+        // 2. Usunięcie "Loading..." i wyświetlenie zawartości
         answer.innerHTML = htmlContent;
       })
       .catch(error => {
         console.error('Błąd podczas pobierania danych:', error);
-        answer.innerHTML = `<p style="color: red;">Błąd podczas pobierania danych. Sprawdź konsolę.</p>`;
+        // W przypadku błędu, "Loading..." znika, zastąpione komunikatem o błędzie.
+        answer.innerHTML = `<p style="color: red;">Błąd podczas ładowania danych. Spróbuj ponownie.</p>`;
       });
   })
 
